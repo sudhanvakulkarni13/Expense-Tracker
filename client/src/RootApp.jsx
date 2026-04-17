@@ -209,7 +209,7 @@ function AuthPage({ mode, onSubmitAuth }) {
 									setForm((prev) => ({ ...prev, userId: event.target.value }))
 								}
 								className="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-900/80 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition focus:border-emerald-400/70 focus:outline-none focus:ring-2 focus:ring-emerald-400/70"
-								placeholder="e.g. sudhanva"
+								placeholder="e.g. your_user_id"
 							/>
 						</div>
 
