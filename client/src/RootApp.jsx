@@ -33,6 +33,11 @@ function clearSession() {
 }
 
 function LandingPage() {
+	useEffect(() => {
+		// Wake sleeping backend early so auth actions feel faster when clicked.
+		fetch(`${API_BASE}/api/health`).catch(() => undefined);
+	}, []);
+
 	return (
 		<div className="relative min-h-screen overflow-hidden bg-[#040912] text-slate-100">
 			<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_10%,rgba(20,184,166,0.28),transparent_34%),radial-gradient(circle_at_86%_12%,rgba(14,165,233,0.24),transparent_36%)]" />
@@ -302,14 +307,12 @@ function PublicOnlyRoute({ token, children }) {
 
 function RootApp() {
 	const [session, setSession] = useState(() => readSession());
-	const [isHydrating, setIsHydrating] = useState(true);
 
 	useEffect(() => {
 		const stored = readSession();
 
 		if (!stored?.token) {
 			setSession(null);
-			setIsHydrating(false);
 			return;
 		}
 
@@ -343,10 +346,6 @@ function RootApp() {
 				if (active) {
 					clearSession();
 					setSession(null);
-				}
-			} finally {
-				if (active) {
-					setIsHydrating(false);
 				}
 			}
 		}
@@ -399,16 +398,6 @@ function RootApp() {
 
 		clearSession();
 		setSession(null);
-	}
-
-	if (isHydrating) {
-		return (
-			<div className="grid min-h-screen place-items-center bg-[#060c14] text-slate-200">
-				<div className="rounded-2xl border border-slate-700/80 bg-slate-900/70 px-5 py-4 text-sm tracking-[0.18em]">
-					Restoring your session...
-				</div>
-			</div>
-		);
 	}
 
 	return (
